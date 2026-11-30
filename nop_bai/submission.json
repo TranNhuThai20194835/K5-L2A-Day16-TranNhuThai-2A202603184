@@ -1,0 +1,26 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "MA-NHOM",
+  "track": "D",
+  "status": "partial",
+  "protocol": {
+    "pool": "BDD100K-100k-train+val-mau-ngau-nhien-10000",
+    "evaluation_unit": "scene",
+    "baseline": {
+      "name": "Đếm ảnh trước khi gộp",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Đếm cụm pHash sau khi gộp (Hamming<=6, ước lượng)",
+      "seed": null
+    },
+    "split_rule": "Lấy ngẫu nhiên 10000 ảnh có nhãn từ 80000 ảnh train/val (seed=0); so sánh hai cách đếm trên cùng tập ảnh và cùng 18 ô thời điểm x thời tiết.",
+    "verification_rule": "Xem bằng mắt toàn bộ/mẫu cặp bị gộp và mẫu cặp chưa gộp sát ngưỡng; đối chiếu nhãn thời tiết, ngày/đêm trong cụm.",
+    "scene_basis": "estimate",
+    "coverage_axes": [
+      "thoi_diem",
+      "thoi_tiet"
+    ],
+    "grouping_rule": "pHash 64-bit, khoảng cách Hamming <= 6, gộp bằng union-find; mã cảnh là cụm ước lượng, chưa xác minh."
+  }
+}

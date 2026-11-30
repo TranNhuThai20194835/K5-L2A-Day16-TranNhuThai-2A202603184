@@ -1,0 +1,19 @@
+ô,ảnh trước gộp,cảnh sau gộp,mục tiêu,kho còn lại (ảnh),thiếu
+daytime_clear,1795,1795,50,12423,0
+daytime_overcast,1030,1030,50,7560,0
+daytime_partly_cloudy,598,598,50,4302,0
+daytime_rainy,385,385,50,2533,0
+daytime_snowy,394,394,50,2890,0
+daytime_foggy,5,5,50,48,45
+night_clear,3301,3296,50,22857,0
+night_overcast,8,8,50,82,42
+night_partly_cloudy,10,10,50,44,40
+night_rainy,320,319,50,2174,0
+night_snowy,320,320,50,2202,0
+night_foggy,8,8,50,66,42
+dawn_dusk_clear,280,280,50,2031,0
+dawn_dusk_overcast,161,161,50,1168,0
+dawn_dusk_partly_cloudy,80,80,50,585,0
+dawn_dusk_rainy,53,53,50,330,0
+dawn_dusk_snowy,67,67,50,443,0
+dawn_dusk_foggy,1,1,50,15,49
