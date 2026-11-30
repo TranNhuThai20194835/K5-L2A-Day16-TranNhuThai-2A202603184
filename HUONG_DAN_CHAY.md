@@ -1,6 +1,6 @@
 # Mã và cách chạy: Đề D (Day 16), tìm lỗ hổng độ phủ do ảnh gần trùng
 
-Nhóm: [CẦN ĐIỀN: mã nhóm]
+Nhóm: 184
 
 Bài làm so sánh **số ảnh trước khi gộp** với **số cảnh sau khi gộp** (pHash) trên mẫu 10.000 ảnh BDD100K, rồi tìm các ô thời điểm × thời tiết còn thiếu.
 
@@ -26,12 +26,12 @@ Phiên bản thư viện nhóm đã chạy (điền sau khi chạy lệnh `pip l
 
 | Thư viện | Phiên bản |
 | --- | --- |
-| Python | [CẦN ĐIỀN] |
-| numpy | [CẦN ĐIỀN] |
-| pandas | [CẦN ĐIỀN] |
-| imagehash | [CẦN ĐIỀN] |
-| pillow | [CẦN ĐIỀN] |
-| matplotlib | [CẦN ĐIỀN] |
+| Python | 3.12.10 |
+| numpy | 2.5.5 |
+| pandas | 3.1.1 |
+| imagehash | 4.3.2 |
+| pillow | 13.0.0 |
+| matplotlib | 3.11.2 |
 
 Ghi chú: `make_submission.py` cũng tự ghi các phiên bản này vào `README.md` nó sinh ra, nên có thể đối chiếu lại.
 
