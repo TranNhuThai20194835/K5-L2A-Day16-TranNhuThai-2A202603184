@@ -4,7 +4,7 @@
 
 Phạm vi: so sánh số ảnh trước khi gộp với số cảnh sau khi gộp trong mẫu 10000 ảnh BDD100K, rồi tìm các ô thời điểm x thời tiết còn thiếu. Giả thuyết: ảnh gần trùng làm số ảnh lớn hơn số cảnh thật và che các ô còn thiếu. Phương pháp: pHash 64-bit, khoảng cách Hamming, gộp bằng union-find, vì nhanh, không cần huấn luyện và kiểm bằng mắt được.
 
-Tài liệu đã đọc: [CẦN ĐIỀN: ít nhất một tài liệu kỹ thuật nhóm đã đọc, ví dụ bài báo BDD100K (Yu và cộng sự, CVPR 2020) hoặc luận văn về pHash của C. Zauner (2010). Chỉ ghi nếu đã đọc.]
+Tài liệu đã đọc: bdd100k license
 
 ### Dữ liệu và quyền sử dụng
 
@@ -63,7 +63,6 @@ Bảng theo ô (đầy đủ ở `bang_truoc_sau.csv`):
 | night_foggy | 8 | 50 | 42 | 66 | 0 |
 | dawn_dusk_foggy | 1 | 50 | 49 | 15 | 34 |
 
-Chọn mục tiêu 50: [CẦN ĐIỀN: lý do nhóm chọn con số này].
 
 Ảnh hưởng của ngưỡng gộp (số cụm trên 10000 ảnh):
 
@@ -81,16 +80,15 @@ Chọn mục tiêu 50: [CẦN ĐIỀN: lý do nhóm chọn con số này].
 
 Bằng chứng: `evidence/quota.csv`, `evidence/observations.csv`, `evidence/pairs.csv`, `evidence/review_sheet_*.png`.
 
-Kiểm bằng mắt: [CẦN ĐIỀN sau khi điền pairs.csv, chạy `--check-only`: gộp đúng X/Y cặp đã gộp; gộp sai Z/Y; bỏ sót W/V cặp chưa gộp sát ngưỡng].
+Kiểm bằng mắt: xem 30 cặp trong `evidence/review_sheet_01.png` đến `review_sheet_03.png` (10 cặp đã gộp ở ngưỡng Hamming ≤ 6 và 20 cặp chưa gộp có khoảng cách 7 đến 10). Cặp đã gộp: gộp đúng 2/10 (#06 d=2, #07 d=4), gộp sai 8/10 (#01–#05, #08–#10); cả 7 cặp có d=6 đều gộp sai, còn ở d ≤ 4 có 2/3 cặp đúng. Cặp chưa gộp: bỏ sót 0/20. Giới hạn: chỉ kiểm 20 cặp chưa gộp, chọn ngẫu nhiên trong khoảng d từ 7 đến 10, nên chưa loại trừ được ảnh trùng bị bỏ sót ở khoảng cách lớn hơn; việc đánh giá do nhóm thực hiện bằng mắt và có thể có sai lệch ở các cặp giống nhau về kiểu cảnh (#01, #08, #19, #25, #28).
 
 ### Phân tích lỗi và bước tiếp theo
 
 Giới hạn chính: pHash chỉ bắt ảnh giống nhau về bố cục tổng thể. Khi tăng ngưỡng, số cụm tụt nhanh và cụm bắt đầu gộp các cảnh khác nhau (bảng ngưỡng ở trên), nên ngưỡng cao làm số cảnh bị đếm thiếu. Khoảng cách pHash cũng không phân biệt cảnh khác nhau nhưng cùng bố cục (ví dụ đường cao tốc ban đêm).
 
-Ca sai cụ thể: [CẦN ĐIỀN: chọn một cặp trong `review_sheet`, ghi số thứ tự cặp, khoảng cách Hamming và lý do gộp sai hoặc bỏ sót].
+Ca sai cụ thể: cặp #03 (Hamming = 6, grouped=true, near_duplicate=false). Hai ảnh chụp ban đêm, mỗi ảnh có một chiếc xe khác nhau ở giữa khung với đèn hậu sáng, nhưng thuộc hai chuyến và hai địa điểm khác nhau. pHash chỉ so các thành phần tần số thấp của ảnh xám thu nhỏ, nên ảnh đêm tối có một vùng sáng ở giữa cho dấu băm gần nhau dù nội dung khác (đây là giải thích của nhóm, chưa kiểm chứng bằng thử nghiệm riêng). Cặp #10 (d=4) cũng sai: ảnh đại diện bị ghép với một phố có biển đèn neon. Hệ quả: ở ngưỡng 6 chỉ 2/10 cặp đã gộp là đúng, nên 9.990 cảnh sau gộp bị đếm thiếu tối đa khoảng 8 cảnh; ảnh hưởng đến ma trận độ phủ rất nhỏ nhưng cho thấy ngưỡng 6 quá cao. Bước tiếp theo: hạ ngưỡng xuống 4 (còn 3 cụm, trong đó 2 đúng), thử embedding (CLIP) và kiểm trên nguồn có khung hình liên tiếp.
 
 Bước tiếp theo: (1) thêm embedding (CLIP) để so với pHash; (2) kiểm trên nguồn có khung hình liên tiếp (video BDD100K hoặc KITTI) để thấy hiện tượng gần trùng thật; (3) thu bù các ô thiếu: trước hết lấy từ phần kho chưa dùng (cột "kho còn lại"; đó là số ảnh, chưa gộp nên là cận trên số cảnh), phần còn thiếu sau khi bù (cột cuối) cần thu mới, mỗi cảnh từ một chuyến độc lập.
 
 ### Demo và đóng góp
-
-[CẦN ĐIỀN: mỗi thành viên làm gì; bước đã demo; lời giải thích một ca sai.]
+Nhóm 184 chỉ có 1 thành viên là Trần Như Thái - 2A202603184 hoàn thành tất cả

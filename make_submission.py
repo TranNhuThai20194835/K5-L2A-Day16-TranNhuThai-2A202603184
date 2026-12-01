@@ -389,3 +389,9 @@ Bước tiếp theo: (1) thêm embedding (CLIP) để so với pHash; (2) kiểm
 
 if __name__ == "__main__":
     main()
+
+f = r"C:\Users\Admin\Desktop\nop_bai\evidence\pairs.csv"
+p = pd.read_csv(f, dtype=str, keep_default_na=False)
+true_ids = {6, 7}          # các cặp thật sự gần trùng
+p["near_duplicate"] = ["true" if i + 1 in true_ids else "false" for i in range(len(p))]
+p.to_csv(f, index=False, encoding="utf-8")
